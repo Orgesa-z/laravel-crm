@@ -1,6 +1,6 @@
 # Laravel CRM
 
-![Clients list](screenshots/clients.png.png.png)
+![Clients list](screenshots/clients.png.png)
 ![Client detail](screenshots/client-detail.png.png)
 
 A small CRM built with Laravel to manage clients, deals and notes, with role-based access.
