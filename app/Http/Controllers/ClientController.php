@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ClientRequest;
 use App\Models\Client;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ClientController extends Controller
 {
@@ -39,18 +40,23 @@ class ClientController extends Controller
 
     public function show(Client $client)
     {
+        Gate::authorize('view', $client);
+
         $client->load('deals.notes');
 
         return view('clients.show', compact('client'));
     }
-
     public function edit(Client $client)
     {
+        Gate::authorize('update', $client);
+
         return view('clients.edit', compact('client'));
     }
 
     public function update(ClientRequest $request, Client $client)
     {
+        Gate::authorize('update', $client);
+    
         $client->update($request->validated());
 
         return redirect()->route('clients.index')->with('success', 'Client updated.');
@@ -58,6 +64,8 @@ class ClientController extends Controller
 
     public function destroy(Client $client)
     {
+        Gate::authorize('delete', $client);
+        
         $client->delete();
 
         return redirect()->route('clients.index')->with('success', 'Client deleted.');
