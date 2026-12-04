@@ -5,6 +5,9 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Client;
+use App\Models\Deal;
+use App\Models\Note;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,9 +20,22 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $admin = User::factory()->create([
+            'name' => 'Admin',
+            'email' => 'admin@example.com',
+            'role' => 'admin',
         ]);
+
+        $sales = User::factory()->create([
+            'name' => 'Sales User',
+            'email' => 'sales@example.com',
+            'role' => 'sales',
+        ]);
+
+        foreach ([$admin, $sales] as $user) {
+            Client::factory(8)->for($user)
+                ->has(Deal::factory(3)->has(Note::factory(2)->for($user)))
+                ->create();
+        }
     }
 }
