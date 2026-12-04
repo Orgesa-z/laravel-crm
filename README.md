@@ -7,6 +7,7 @@ A small CRM built with Laravel to manage clients, deals and notes, with role-bas
 
 ## Features
 
+- REST API with Sanctum token authentication and API Resources
 - Authentication with Laravel Breeze
 - Clients, deals and notes with Eloquent relationships
 - Client CRUD with search, status filter and pagination
