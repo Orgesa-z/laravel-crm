@@ -47,3 +47,28 @@ Then open http://localhost:8000.
 ```bash
 php artisan test
 ```
+
+## API
+
+Token authentication with Laravel Sanctum.
+
+```bash
+# Get a token
+curl -X POST http://localhost:8000/api/login \
+  -H "Accept: application/json" -H "Content-Type: application/json" \
+  -d '{"email":"sales@example.com","password":"password"}'
+
+# List clients
+curl http://localhost:8000/api/clients \
+  -H "Accept: application/json" -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/login | Get an API token |
+| POST | /api/logout | Revoke the current token |
+| GET | /api/clients | List clients (search, status, pagination) |
+| POST | /api/clients | Create a client |
+| GET | /api/clients/{id} | Show a client |
+| PUT | /api/clients/{id} | Update a client |
+| DELETE | /api/clients/{id} | Delete a client |
